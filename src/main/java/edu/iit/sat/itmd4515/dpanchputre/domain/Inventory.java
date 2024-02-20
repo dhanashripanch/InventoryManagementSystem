@@ -11,9 +11,14 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -22,24 +27,38 @@ import java.util.Objects;
  */
 @Entity
 public class Inventory {
-    
-    @Id 
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "INV_ID")
     private Long id;
-    
+
     @NotBlank
     @Column(name = "INV_NAME", nullable = false, unique = true)
     private String name;
-    
+
     @PastOrPresent
     @Column(name = "INV_PURCHASE_DATE")
     private LocalDate dateOfPurchase;
-    
+
     @Column(name = "INV_TYPE")
     @Enumerated(EnumType.STRING)
     private InventoryType type;
-    
+
+    /*
+    1:1 unidirectional relationship between Inventory and Store
+     */
+    @OneToOne
+    @JoinColumn(name = "STORE_ID")
+    private Store store;
+
+    /*
+    1:m unidirectional relationship between Inventory and Orders
+     */
+    @OneToMany
+    @JoinColumn(name = "INV_ID")
+    private List<Orders> orders = new ArrayList<>();
+
     public Inventory() {
     }
 
@@ -74,9 +93,11 @@ public class Inventory {
     public void setName(String name) {
         this.name = name;
     }
+
     public LocalDate getDateOfPurchase() {
         return dateOfPurchase;
     }
+
     public void setDateOfPurchase(LocalDate dateOfPurchase) {
         this.dateOfPurchase = dateOfPurchase;
     }
@@ -100,15 +121,16 @@ public class Inventory {
             return false;
         }
         final Inventory other = (Inventory) obj;
-        if(this.id == null || other.id == null)
-        {
+        if (this.id == null || other.id == null) {
             return false;
         }
         return Objects.equals(this.id, other.id);
     }
+
     public InventoryType getType() {
         return type;
     }
+
     public void setType(InventoryType type) {
         this.type = type;
     }
@@ -118,4 +140,27 @@ public class Inventory {
         return "Inventory{" + "id=" + id + ", name=" + name + ", dateOfPurchase=" + dateOfPurchase + ", type=" + type + '}';
     }
 
+    public List<Orders> getOrders() {
+        return orders;
+    }
+
+    public void setOrders(List<Orders> orders) {
+        this.orders = orders;
+    }
+
+    public Store getStore() {
+        return store;
+    }
+
+    public void setStore(Store store) {
+        this.store = store;
+    }
+    
+    public String getInventoryName() {
+        return name;
+    }
+
+    public void setInventoryName(String inventoryName) {
+        this.name = name;
+    }
 }

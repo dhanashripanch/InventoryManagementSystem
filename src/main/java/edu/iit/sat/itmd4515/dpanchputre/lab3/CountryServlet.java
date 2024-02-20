@@ -5,12 +5,20 @@
 package edu.iit.sat.itmd4515.dpanchputre.lab3;
 
 import jakarta.annotation.Resource;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.transaction.HeuristicMixedException;
+import jakarta.transaction.HeuristicRollbackException;
+import jakarta.transaction.NotSupportedException;
+import jakarta.transaction.RollbackException;
+import jakarta.transaction.SystemException;
+import jakarta.transaction.UserTransaction;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 import java.io.IOException;
@@ -29,11 +37,17 @@ import javax.sql.DataSource;
 @WebServlet(name = "CountryServlet", urlPatterns = {"/country"})
 public class CountryServlet extends HttpServlet {
 
+    @Resource(name = "java:app/jdbc/itmd4515DS")
+    DataSource ds;
+
     @Resource
     Validator validator;
-    
-    @Resource(name="java:app/jdbc/itmd4515DS") 
-    DataSource ds;
+
+    @PersistenceContext(name = "itmd4515PU")
+    EntityManager em;
+
+    @Resource
+    UserTransaction tx;
 
     private static final Logger LOG = Logger.getLogger(CountryServlet.class.getName());
 
@@ -112,7 +126,7 @@ public class CountryServlet extends HttpServlet {
             //invalid
 
             LOG.info("Customer has FAILED Validation. These are the violations: ");
-            
+
             for (ConstraintViolation<Country> violation : violations) {
                 LOG.info(violation.toString());
             }
@@ -123,9 +137,10 @@ public class CountryServlet extends HttpServlet {
         } else {
             //valid
             LOG.info("Customer has PASSED Validation.");
-            
-            createACountry(c);
-            
+
+            //createAJDBCCountry(c);
+            createAJPACountry(c);
+
             req.setAttribute("country", c);
             RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/confirmation.jsp");
             rd.forward(req, resp);
@@ -134,8 +149,32 @@ public class CountryServlet extends HttpServlet {
         LOG.info("POJO Post Conversion values: " + c.toString());
 
     }
-    
-    private void createACountry(Country c) {
+
+    private void createAJPACountry(Country c) {
+        try {
+            tx.begin();
+            em.persist(c);
+            try {
+                tx.commit();
+            } catch (RollbackException ex) {
+                Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (HeuristicMixedException ex) {
+                Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (HeuristicRollbackException ex) {
+                Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (SecurityException ex) {
+                Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (IllegalStateException ex) {
+                Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        } catch (NotSupportedException ex) {
+            Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (SystemException ex) {
+            Logger.getLogger(CountryServlet.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void createAJDBCCountry(Country c) {
         String query = "insert into country" + "(Code,Name,Continent,Region,SurfaceArea,IndepYear,Population,LifeExpectancy,GNP,GNPOld,LocalName,GovernmentForm,HeadOfState,Capital,Code2)" + "values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
         try (Connection con = ds.getConnection(); PreparedStatement ps = con.prepareStatement(query);) {
