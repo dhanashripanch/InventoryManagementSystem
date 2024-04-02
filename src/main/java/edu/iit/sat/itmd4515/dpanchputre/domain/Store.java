@@ -4,14 +4,17 @@
  */
 package edu.iit.sat.itmd4515.dpanchputre.domain;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -20,6 +23,7 @@ import java.util.Objects;
  *
  * @author me
  */
+@NamedQuery(name = "Store.findAll", query = "select s from Store s")
 @Entity
 public class Store {
 
@@ -37,6 +41,8 @@ public class Store {
     */
     
     @OneToMany
+    @XmlTransient
+    @JsonbTransient
     @JoinColumn(name = "STORE_ID")    
     private List<Customer> customers = new ArrayList<>();
 

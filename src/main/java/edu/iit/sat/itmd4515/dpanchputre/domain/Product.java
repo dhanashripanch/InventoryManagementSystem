@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQuery;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import java.util.Objects;
@@ -17,6 +18,7 @@ import java.util.Objects;
  *
  * @author me
  */
+@NamedQuery(name = "Product.findAll", query = "select p from Product p")
 @Entity
 public class Product {
 

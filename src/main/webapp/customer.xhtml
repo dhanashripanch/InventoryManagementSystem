@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="./WEB-INF/templates/authenticatedTemplate.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:c="jakarta.tags.core">
+
+    <ui:define name="title">
+        Create a New Customer
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="First Name" for="firstName"/>
+                    <h:inputText id="firstName" value="#{customerController.customer.firstName}"/>
+                    <h:message for="firstName" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Customer Last Name" for="lastName"/>
+                    <h:inputText id="lastName" value="#{customerController.customer.lastName}"/>
+                    <h:message for="lastName" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Email" for="email"/>
+                    <h:inputText c:type="email" id="email" value="#{customerController.customer.email}"/>
+                    <h:message for="email" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Birth Date" for="birthDate"/>
+                    <h:inputText c:type="date" id="birthDate" value="#{customerController.customer.birth_date}">
+                        <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                    </h:inputText>
+                    <h:message for="birthDate" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+            
+            <h:commandButton value="Create a new customer" action="#{customerController.saveCustomer()}"/>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>

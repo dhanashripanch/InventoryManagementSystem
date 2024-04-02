@@ -4,6 +4,8 @@
  */
 package edu.iit.sat.itmd4515.dpanchputre.domain;
 
+import edu.iit.sat.itmd4515.dpanchputre.security.User;
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,9 +14,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +29,7 @@ import java.util.Objects;
  *
  * @author me
  */
+@NamedQuery(name = "Customer.findAll", query = "select c from Customer c")
 @Entity
 public class Customer {
 
@@ -45,16 +51,21 @@ public class Customer {
     @PastOrPresent
     @Column(name = "CUSTOMER_BIRTH_DATE")
     private LocalDate birth_date;
-    
+
     /*
     m:m bidirectional relationship between Customers and Orders
-    */
-    
+     */
     @ManyToMany
+    @XmlTransient
+    @JsonbTransient
     @JoinTable(name = "CUSTOMER_ORDERS",
             joinColumns = @JoinColumn(name = "CUSTOMER_ID"),
             inverseJoinColumns = @JoinColumn(name = "ORDER_ID"))
     private List<Orders> orders = new ArrayList<>();
+
+    @OneToOne
+    @JoinColumn(name="USERNAME")
+    private User user;
 
     public Customer(String firstName, String lastName, String email, LocalDate birth_date) {
         this.firstName = firstName;
@@ -62,8 +73,6 @@ public class Customer {
         this.email = email;
         this.birth_date = birth_date;
     }
-
-
 
     public Customer() {
     }
@@ -147,14 +156,16 @@ public class Customer {
         }
         return Objects.equals(this.id, other.id);
     }
+
     public List<Orders> getOrders() {
         return orders;
     }
+
     public void setOrders(List<Orders> orders) {
         this.orders = orders;
     }
-    
-   public void addOrders(Orders o) {
+
+    public void addOrders(Orders o) {
 
         if (!this.orders.contains(o)) {
             this.orders.add(o);
@@ -164,7 +175,7 @@ public class Customer {
         }
     }
 
-   public void removeOrder(Orders o) {
+    public void removeOrder(Orders o) {
 
         if (this.orders.contains(o)) {
             this.orders.remove(o);
@@ -173,6 +184,13 @@ public class Customer {
             o.getCustomer().remove(this);
         }
     }
-    
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 
 }

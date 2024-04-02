@@ -8,8 +8,8 @@ import jakarta.ws.rs.core.Response;
  *
  * @author 
  */
-@Path("jakartaee10")
-public class JakartaEE10Resource {
+@Path("/inventory")
+public class InventoryBaseResource {
     
     @GET
     public Response ping(){
@@ -17,4 +17,13 @@ public class JakartaEE10Resource {
                 .ok("ping Jakarta EE")
                 .build();
     }
+    
+    @GET
+    @Path("/version")
+    public Response version(){
+        return Response
+                .ok("v1")
+                .build();
+    }
+
 }

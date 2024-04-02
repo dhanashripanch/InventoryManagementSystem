@@ -4,6 +4,7 @@
  */
 package edu.iit.sat.itmd4515.dpanchputre.domain;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -12,10 +13,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +29,10 @@ import java.util.Objects;
  *
  * @author me
  */
+
 @Entity
+@XmlRootElement
+@NamedQuery(name = "Inv.findAll", query = "select i from Inventory i")
 public class Inventory {
 
     @Id
@@ -44,11 +51,13 @@ public class Inventory {
     @Column(name = "INV_TYPE")
     @Enumerated(EnumType.STRING)
     private InventoryType type;
-
+    
     /*
     1:1 unidirectional relationship between Inventory and Store
      */
     @OneToOne
+    @XmlTransient
+    @JsonbTransient
     @JoinColumn(name = "STORE_ID")
     private Store store;
 
@@ -61,7 +70,7 @@ public class Inventory {
 
     public Inventory() {
     }
-
+    
     public Inventory(String name, LocalDate dateOfPurchase, InventoryType type) {
         this.name = name;
         this.dateOfPurchase = dateOfPurchase;
