@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
                 template="../WEB-INF/templates/authenticatedTemplate.xhtml"
-                xmlns:h="jakarta.faces.html">
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
 
     <ui:define name="title">
         Welcome Owner!
@@ -11,14 +12,49 @@
 
     <ui:define name="content">
         Welcome #{loginController.authenticatedUser}! to the owner section of the Inventory Application 
-
-        <h:form>
-            <ul>
-                <li><h:link outcome="/welcome.xhtml">Home</h:link></li>
-                <li><h:commandLink action="#{loginController.doLogout()}" value="Logout"/></li>
-            </ul>
-        </h:form>
-
+    
+        <h:dataTable styleClass="table table-striped table-hover" value="#{customerService.findAll()}" var="customer">
+            <h:column>
+                <f:facet name="header">Customer Id</f:facet>
+                <h:outputText value="#{customer.id}"/>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header">First Name</f:facet>
+                <h:outputText value="#{customer.firstName}"/>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header">Last Name</f:facet>
+                <h:outputText value="#{customer.lastName}"/>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header">Email Address</f:facet>
+                <h:outputText value="#{customer.email}"/>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header">Customer Birth Date</f:facet>
+                <h:outputText value="#{customer.birth_date}">
+                <f:convertDateTime type="localDate" dateStyle="medium"/>
+                </h:outputText>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header"># Orders</f:facet>
+                <h:outputText value="#{customer.orders.size()}"/>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header">Customer Orders</f:facet>
+                <ui:repeat value="#{customer.orders}" var="order">
+                    <h:outputText value="#{order.name}"/>
+                </ui:repeat>
+            </h:column>
+            
+        </h:dataTable>
+        
     </ui:define>
 
 </ui:composition>

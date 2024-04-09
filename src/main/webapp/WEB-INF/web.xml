@@ -4,26 +4,21 @@
         <param-name>jakarta.faces.PROJECT_STAGE</param-name>
         <param-value>Development</param-value>
     </context-param>
-    <!--    <servlet>
-        <servlet-name>Faces Servlet</servlet-name>
-        <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
-        <load-on-startup>1</load-on-startup>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>Faces Servlet</servlet-name>
-        <url-pattern>/faces/*</url-pattern>
-        <url-pattern>*.xhtml</url-pattern>
-    </servlet-mapping>-->
     <session-config>
         <session-timeout>
             30
         </session-timeout>
     </session-config>
-    
     <welcome-file-list>
         <welcome-file>login.xhtml</welcome-file>
     </welcome-file-list>
-    
+    <error-page>
+        <error-code>403</error-code>
+        <location>/errors/authz.xhtml</location>
+    </error-page>
+    <error-page>
+        <location>/errors/error.xhtml</location>
+    </error-page>
     <security-constraint>
         <web-resource-collection>
             <web-resource-name>Admin App Content</web-resource-name>
@@ -34,7 +29,6 @@
             <role-name>ADMIN_ROLE</role-name>
         </auth-constraint>
     </security-constraint>
-        
     <security-constraint>
         <web-resource-collection>
             <web-resource-name>Owner App Content</web-resource-name>
@@ -45,10 +39,9 @@
             <role-name>OWNER_ROLE</role-name>
         </auth-constraint>
     </security-constraint>
-        
     <security-constraint>
         <web-resource-collection>
-            <web-resource-name>Inventory user App Content</web-resource-name>
+            <web-resource-name>Inventory App Content</web-resource-name>
             <url-pattern>/inv/*</url-pattern>
             <url-pattern>/welcome.xhtml</url-pattern>
         </web-resource-collection>
@@ -56,6 +49,4 @@
             <role-name>INV_ROLE</role-name>
         </auth-constraint>
     </security-constraint>
-    
-    
 </web-app>

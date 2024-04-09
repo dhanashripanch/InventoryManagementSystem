@@ -30,6 +30,7 @@ import java.util.Objects;
  * @author me
  */
 @NamedQuery(name = "Customer.findAll", query = "select c from Customer c")
+@NamedQuery(name = "Customer.findByUserName", query="select c from Customer c where c.user.userName = :uname")
 @Entity
 public class Customer {
 

@@ -4,7 +4,6 @@
  */
 package edu.iit.sat.itmd4515.dpanchputre.service;
 
-import edu.iit.sat.itmd4515.dpanchputre.domain.Customer;
 import edu.iit.sat.itmd4515.dpanchputre.domain.Store;
 import jakarta.ejb.Stateless;
 import java.util.List;

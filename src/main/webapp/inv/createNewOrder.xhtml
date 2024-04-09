@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                template="../WEB-INF/templates/authenticatedTemplate.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:c="jakarta.tags.core">
+
+    <ui:define name="title">
+        Create a New Order
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Order Name" for="orderName"/>
+                    <h:inputText id="orderName" value="#{customerCreateOrderController.order.name}"/>
+                    <h:message for="orderName" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+            
+            <h:commandButton value="Create a new order" action="#{customerCreateOrderController.saveOrder()}"/>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>

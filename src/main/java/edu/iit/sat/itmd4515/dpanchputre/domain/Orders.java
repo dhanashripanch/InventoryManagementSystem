@@ -24,6 +24,7 @@ import java.util.Objects;
  * @author me
  */
 @NamedQuery(name = "Ord.findAll", query = "select o from Orders o")
+@NamedQuery(name = "Customer.findByOrderName", query="select o from Orders o where o.name = :name")
 @Entity
 public class Orders {
 

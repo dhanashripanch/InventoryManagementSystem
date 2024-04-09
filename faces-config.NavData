@@ -2,13 +2,15 @@
 <Scene Scope="Project" version="2">
     <Scope Scope="Faces Configuration Only"/>
     <Scope Scope="Project">
-        <Node id="confirmation.xhtml" x="400" y="300" zoom="true"/>
-        <Node id="error.xhtml" x="150" y="450" zoom="true"/>
         <Node id="login.xhtml" x="400" y="150" zoom="true"/>
-        <Node id="customer/welcome.xhtml" x="150" y="300" zoom="true"/>
+        <Node id="errors/authz.xhtml" x="150" y="600" zoom="true"/>
+        <Node id="loginError.xhtml" x="400" y="450" zoom="true"/>
+        <Node id="inv/confirmation.xhtml" x="400" y="300" zoom="true"/>
+        <Node id="inv/createNewOrder.xhtml" x="650" y="300" zoom="true"/>
         <Node id="admin/welcome.xhtml" x="150" y="150" zoom="true"/>
+        <Node id="inv/welcome.xhtml" x="150" y="300" zoom="true"/>
         <Node id="welcome.xhtml" x="650" y="150" zoom="true"/>
-        <Node id="customer.xhtml" x="650" y="300" zoom="true"/>
+        <Node id="errors/error.xhtml" x="150" y="450" zoom="true"/>
         <Node id="owner/welcome.xhtml" x="900" y="150" zoom="true"/>
     </Scope>
     <Scope Scope="All Faces Configurations"/>

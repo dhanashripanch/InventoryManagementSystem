@@ -135,7 +135,7 @@ public class StartupDbInitializer {
         ordSer.create(o3);
         ordSer.create(o4);
         
-        Customer c1 = new Customer("Test","User","testuser@gmail.com",LocalDate.of(200, 12, 10));
+        Customer c1 = new Customer("Test","User","testuser@gmail.com",LocalDate.of(2000, 12, 10));
         c1.addOrders(o1);
         c1.addOrders(o2);
         c1.setUser(inv_user1);

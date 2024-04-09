@@ -2,20 +2,17 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-                template="./WEB-INF/templates/demoTemplate.xhtml">
+                template="../WEB-INF/templates/authenticatedTemplate.xhtml">
 
     <ui:define name="title">
-        New Pet Confirmation Page
+        New Order Confirmation Page
     </ui:define>
 
     <ui:define name="content">
         <h2>Confirmed!</h2>
         <ul>
-            <li>#{customerController.customer.id}</li>
-            <li>#{customerController.customer.firstName}</li>
-            <li>#{customerController.customer.lastName}</li>
-            <li>#{customerController.customer.email}</li>
-            <li>#{customerController.customer.birth_date}</li>
+            <li>#{customerCreateOrderController.order.id}</li>
+            <li>#{customerCreateOrderController.order.name}</li>
         </ul>
     </ui:define>
 

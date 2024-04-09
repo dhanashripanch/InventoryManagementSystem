@@ -14,15 +14,18 @@ import java.util.List;
  * @author me
  */
 @Stateless
-public class OrderService extends AbstractService<Orders>{
+public class OrderService extends AbstractService<Orders> {
 
     public OrderService() {
         super(Orders.class);
     }
-    
-    public List<Orders> findAll()
-    {
+
+    public List<Orders> findAll() {
         return super.findAll("Orders.findAll");
     }
-    
+
+    public Orders findByOrderName(String orderName) {
+        return em.createNamedQuery("Orders.findByOrderName", Orders.class).setParameter("name", orderName).getSingleResult();
+    }
+
 }
