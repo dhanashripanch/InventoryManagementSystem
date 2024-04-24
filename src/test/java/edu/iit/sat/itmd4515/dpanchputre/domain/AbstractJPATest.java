@@ -21,7 +21,15 @@ import org.junit.jupiter.api.BeforeEach;
 public class AbstractJPATest {
 
     private static EntityManagerFactory emf;
+
+    /**
+     *
+     */
     protected EntityManager em;
+
+    /**
+     *
+     */
     protected EntityTransaction tx;
 
     /**

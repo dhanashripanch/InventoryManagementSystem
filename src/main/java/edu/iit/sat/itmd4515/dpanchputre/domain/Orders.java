@@ -14,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.xml.bind.annotation.XmlTransient;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,8 +24,8 @@ import java.util.Objects;
  *
  * @author me
  */
-@NamedQuery(name = "Ord.findAll", query = "select o from Orders o")
-@NamedQuery(name = "Customer.findByOrderName", query="select o from Orders o where o.name = :name")
+@NamedQuery(name = "Order.findAll", query = "select o from Orders o")
+@NamedQuery(name = "Order.findByOrderName", query="select o from Orders o where o.name = :oname")
 @Entity
 public class Orders {
 
@@ -33,7 +34,8 @@ public class Orders {
     @Column(name = "ORDER_ID")
     private Long id;
 
-    @Column(name = "ORDER_NAME")
+    @NotBlank(message = "Must not be blank")
+    @Column(name = "ORDERNAME")
     private String name;
 
     
@@ -41,7 +43,7 @@ public class Orders {
     m:m bidirectional relationship between Customers and Orders
     */
 
-    @ManyToMany(mappedBy="orders")
+    @ManyToMany(mappedBy = "orders")
     private List<Customer> customers = new ArrayList<>();
     
         
@@ -54,12 +56,17 @@ public class Orders {
     @JoinColumn(name = "ORDER_ID")
     private List<Product> products = new ArrayList<>();
     
-    
-
+    /**
+     *
+     * @param name
+     */
     public Orders(String name) {
         this.name = name;
     }
     
+    /**
+     *
+     */
     public Orders() {
     }
 
@@ -81,19 +88,35 @@ public class Orders {
         this.id = id;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     *
+     * @param name
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public String toString() {
         return "Orders{" + "id=" + id + ", name=" + name + '}';
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public int hashCode() {
         int hash = 7;
@@ -101,6 +124,11 @@ public class Orders {
         return hash;
     }
 
+    /**
+     *
+     * @param obj
+     * @return
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -119,19 +147,52 @@ public class Orders {
         return Objects.equals(this.id, other.id);
     }
     
+    /**
+     *
+     * @return
+     */
     public List<Customer> getCustomer() {
         return customers;
     }
 
+    /**
+     *
+     * @param customer
+     */
     public void setCustomer(List<Customer> customer) {
         this.customers = customer;
     }
+
+    /**
+     *
+     * @return
+     */
     public List<Product> getProducts() {
         return products;
     }
+
+    /**
+     *
+     * @param products
+     */
     public void setProducts(List<Product> products) {
         this.products = products;
     }
     
+
+    public void addProduct(Product p) {
+
+        if (!this.products.contains(p)) {
+            this.products.add(p);
+        }
+    }
+
+    public void removeProduct(Product p) {
+
+        if (this.products.contains(p)) {
+            this.products.remove(p);
+        }
+       
+    }    
         
 }

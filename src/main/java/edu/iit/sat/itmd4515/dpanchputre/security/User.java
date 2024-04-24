@@ -38,9 +38,17 @@ public class User {
             inverseJoinColumns=@JoinColumn(name="GROUPNAME"))
     private List<Group> groups = new ArrayList<>();
 
+    /**
+     *
+     */
     public User() {
     }
 
+    /**
+     *
+     * @param userName
+     * @param password
+     */
     public User(String userName, String password) {
         this.userName = userName;
         this.password = password;
@@ -49,12 +57,21 @@ public class User {
     
     
     //Helper Methods
+
+    /**
+     *
+     * @param g
+     */
     public void addGroup(Group g)
     {
         this.groups.add(g);
         g.getUsers().add(this);
     }
     
+    /**
+     *
+     * @param g
+     */
     public void removeGroup(Group g)
     {
         this.groups.remove(g);
@@ -79,18 +96,34 @@ public class User {
         this.userName = userName;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getPassword() {
         return password;
     }
 
+    /**
+     *
+     * @param password
+     */
     public void setPassword(String password) {
         this.password = password;
     }
 
+    /**
+     *
+     * @return
+     */
     public List<Group> getGroups() {
         return groups;
     }
 
+    /**
+     *
+     * @param groups
+     */
     public void setGroups(List<Group> groups) {
         this.groups = groups;
     }

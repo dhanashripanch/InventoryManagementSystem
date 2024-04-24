@@ -5,26 +5,20 @@
                 template="../WEB-INF/templates/authenticatedTemplate.xhtml"
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core"
-                xmlns:c="jakarta.tags.core">
+                xmlns:c="jakarta.tags.core"
+                xmlns:ezcomp="jakarta.faces.composite/ezcomp">
 
     <ui:define name="title">
         Create a New Order
     </ui:define>
 
     <ui:define name="content">
-        <h:form>
-
-            <p>
-                <h:panelGroup layout="block">
-                    <h:outputLabel value="Order Name" for="orderName"/>
-                    <h:inputText id="orderName" value="#{customerCreateOrderController.order.name}"/>
-                    <h:message for="orderName" errorStyle="color: red" infoStyle="color: green"/>
-                </h:panelGroup>
-            </p>
-            
-            <h:commandButton value="Create a new order" action="#{customerCreateOrderController.saveOrder()}"/>
-
-        </h:form>
+        
+        <ezcomp:order
+            order="#{ownerOrderController.order}"
+            operation="create" 
+            action="#{ownerOrderController.saveOrder()}"/>
+    
     </ui:define>
 
 </ui:composition>

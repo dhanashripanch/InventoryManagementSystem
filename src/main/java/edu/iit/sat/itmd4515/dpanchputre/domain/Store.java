@@ -46,11 +46,17 @@ public class Store {
     @JoinColumn(name = "STORE_ID")    
     private List<Customer> customers = new ArrayList<>();
 
-
+    /**
+     *
+     * @param name
+     */
     public Store(String name) {
         this.name = name;
     }
 
+    /**
+     *
+     */
     public Store() {
     }
 
@@ -72,19 +78,35 @@ public class Store {
         this.id = id;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     *
+     * @param name
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public String toString() {
         return "Store{" + "id=" + id + ", name=" + name + '}';
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public int hashCode() {
         int hash = 5;
@@ -92,6 +114,11 @@ public class Store {
         return hash;
     }
 
+    /**
+     *
+     * @param obj
+     * @return
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -110,9 +137,18 @@ public class Store {
         return Objects.equals(this.id, other.id);
     }
     
+    /**
+     *
+     * @return
+     */
     public List<Customer> getCustomers() {
         return customers;
     }
+
+    /**
+     *
+     * @param customers
+     */
     public void setCustomers(List<Customer> customers) {
         this.customers = customers;
     }

@@ -9,5 +9,24 @@ package edu.iit.sat.itmd4515.dpanchputre.domain;
  * @author me
  */
 public enum InventoryType {
-    DRINKS,GADGETS,SNACKS,PERSONAL
+
+    /**
+     *
+     */
+    DRINKS,
+
+    /**
+     *
+     */
+    GADGETS,
+
+    /**
+     *
+     */
+    SNACKS,
+
+    /**
+     *
+     */
+    PERSONAL
 }

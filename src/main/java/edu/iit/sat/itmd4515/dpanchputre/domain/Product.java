@@ -18,28 +18,40 @@ import java.util.Objects;
  *
  * @author me
  */
-@NamedQuery(name = "Product.findAll", query = "select p from Product p")
 @Entity
-public class Product {
+@NamedQuery(name = "Product.findAll", query = "select p from Product p")
+public class Product extends AbstractEntity{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="PRODUCT_ID")
+    @Column(name = "PRODUCT_ID")
     private Long id;
 
-    @NotBlank
-    @Column(name="PRODUCT_NAME")
+    @NotBlank(message="Must not be blank")
+    @Column(name = "PRODUCT_NAME")
     private String name;
 
-    @Positive
-    @Column(name="PRODUCT_QUANTITY")
+//    @NotBlank(message="Must not be blank")
+    @Positive(message="Must be greater than 0")
+    @Column(name = "PRODUCT_QUANTITY")
     private Integer quantity;
 
+    private Orders order;
+    private Customer customer;
+
+    /**
+     *
+     * @param name
+     * @param quantity
+     */
     public Product(String name, Integer quantity) {
         this.name = name;
         this.quantity = quantity;
     }
 
+    /**
+     *
+     */
     public Product() {
     }
 
@@ -61,27 +73,51 @@ public class Product {
         this.id = id;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     *
+     * @param name
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     *
+     * @return
+     */
     public Integer getQuantity() {
         return quantity;
     }
 
+    /**
+     *
+     * @param quantity
+     */
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public String toString() {
         return "Product{" + "id=" + id + ", name=" + name + ", quantity=" + quantity + '}';
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public int hashCode() {
         int hash = 3;
@@ -89,6 +125,11 @@ public class Product {
         return hash;
     }
 
+    /**
+     *
+     * @param obj
+     * @return
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -106,5 +147,21 @@ public class Product {
         }
         return Objects.equals(this.id, other.id);
     }
+    
+    public void addProduct(Orders o){
+        this.order = o;
+        if(!o.getProducts().contains(this)){
+            o.getProducts().add(this);
+        }   
+    }
+    
+    
+    public Orders getOrder() {
+        return order;
+    }
 
+    public void setOrder(Orders order) {
+        this.order = order;
+    }
+  
 }

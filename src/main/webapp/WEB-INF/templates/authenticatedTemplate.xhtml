@@ -34,7 +34,7 @@
                                 value="Home"/>
                         </li>
                         
-                        <ui:fragment rendered="#{true}">   
+                        <ui:fragment rendered="#{loginController.inv}">   
                             <li class="nav-item">
                                 <h:link 
                                     styleClass="#{fn:startsWith(view.viewId, '/inv') ? 'nav-link active' : 'nav-link'}" 

@@ -31,6 +31,11 @@ public class InventoryResource {
     
     // As I am having some circular references, it seems that XML is not supporting those.
     // So, I am using just JSON to GET and POST the required data.
+
+    /**
+     *
+     * @return
+     */
     
     @GET
     @Produces({MediaType.APPLICATION_JSON})
@@ -38,6 +43,10 @@ public class InventoryResource {
         return invSer.findAll();
     }
     
+    /**
+     *
+     * @param i
+     */
     @POST
     @Consumes({MediaType.APPLICATION_JSON})
     @Produces({MediaType.APPLICATION_JSON})
@@ -47,6 +56,11 @@ public class InventoryResource {
         LOG.info("Create new Inventory with " + i.getName());
     }
     
+    /**
+     *
+     * @param id
+     * @return
+     */
     @GET
     @Path("id/{id}")
     public Inventory getInventory(@PathParam("id") Long id)

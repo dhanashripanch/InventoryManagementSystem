@@ -11,50 +11,72 @@
     </ui:define>
 
     <ui:define name="content">
-        Welcome #{loginController.authenticatedUser}! to the owner section of the Inventory Application 
-    
-        <h:dataTable styleClass="table table-striped table-hover" value="#{customerService.findAll()}" var="customer">
+        Welcome #{loginController.authenticatedUser} to the owner section of the Inventory Application 
+
+        <h:link outcome="/owner/createOrder" value="Create a new Order"/>
+        
+        <h:dataTable styleClass="table table-striped table-hover" value="#{ownerWelcomeController.customer.orders}" var="order">
             <h:column>
-                <f:facet name="header">Customer Id</f:facet>
-                <h:outputText value="#{customer.id}"/>
+                <f:facet name="header">Order Id</f:facet>
+                <h:outputText value="#{order.id}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Order Name</f:facet>
+                <h:outputText value="#{order.name}"/>
             </h:column>
             
             <h:column>
-                <f:facet name="header">First Name</f:facet>
-                <h:outputText value="#{customer.firstName}"/>
+                <f:facet name="header"># Products</f:facet>
+                <h:outputText value="#{order.products.size()}"/>
             </h:column>
-            
+
             <h:column>
-                <f:facet name="header">Last Name</f:facet>
-                <h:outputText value="#{customer.lastName}"/>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header">Email Address</f:facet>
-                <h:outputText value="#{customer.email}"/>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header">Customer Birth Date</f:facet>
-                <h:outputText value="#{customer.birth_date}">
-                <f:convertDateTime type="localDate" dateStyle="medium"/>
-                </h:outputText>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header"># Orders</f:facet>
-                <h:outputText value="#{customer.orders.size()}"/>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header">Customer Orders</f:facet>
-                <ui:repeat value="#{customer.orders}" var="order">
-                    <h:outputText value="#{order.name}"/>
+                <f:facet name="header">Ordered Products</f:facet>
+                <ui:repeat value="#{order.products}" var="product">
+                    <h:outputText value="#{product.name}"/>
                 </ui:repeat>
             </h:column>
             
+            <h:column>
+                <h:form>
+                    <h:commandButton value="View" action="#{ownerOrderController.displayViewOrdersPage(order)}" />
+                    <h:commandButton value="Edit" action="#{ownerOrderController.displayEditOrdersPage(order)}" />
+                    <h:commandButton value="Delete" action="#{ownerOrderController.displayDeleteOrdersPage(order)}" />
+                    <h:commandButton value="Add Product" action="#{ownerProductsController.displayCreateProductPage(order)}" />
+                </h:form>
+            </h:column>
+
         </h:dataTable>
         
+        <h:dataTable styleClass="table table-striped table-hover" value="#{ownerWelcomeController.products}" var="product">
+            <h:column>
+                <f:facet name="header">Product Id</f:facet>
+                <h:outputText value="#{product.id}"/>
+            </h:column>
+            
+            <h:column>
+                <f:facet name="header">Product Name</f:facet>
+                <h:outputText value="#{product.name}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Product Quantity</f:facet>
+                <h:outputText value="#{product.quantity}"/>
+            </h:column>
+            
+              <h:column>
+                <h:form>
+                    <h:commandButton value="View" action="#{ownerProductsController.displayViewProductPage(product)}" />
+                    <h:commandButton value="Edit" action="#{ownerProductsController.displayEditProductPage(product)}" />
+                    <h:commandButton value="Delete" action="#{ownerProductsController.displayDeleteProductPage(product)}" />
+                </h:form>
+            </h:column>
+
+
+        </h:dataTable>
+        
+
     </ui:define>
 
 </ui:composition>

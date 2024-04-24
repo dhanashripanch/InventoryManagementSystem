@@ -46,6 +46,9 @@ public class StartupDbInitializer {
     @EJB UserService usrSer;
     @EJB GroupService grpSer;
     
+    /**
+     *
+     */
     public StartupDbInitializer() {
     }
    
@@ -64,7 +67,6 @@ public class StartupDbInitializer {
         grpSer.create(adminGroup);
         
         User inv_user1 = new User("Dhanashri","dhanashri");
-        inv_user1.addGroup(invGroup);
         inv_user1.addGroup(ownerGroup);
         inv_user1.addGroup(adminGroup);
         usrSer.create(inv_user1);
@@ -79,11 +81,11 @@ public class StartupDbInitializer {
         usrSer.create(inv_user3);
         
         User owner1 = new User("Vishu","vishu");
-        owner1.addGroup(ownerGroup);
+        owner1.addGroup(adminGroup);
         usrSer.create(owner1);
         
         User owner2 = new User("Piyu","piyu");
-        owner2.addGroup(ownerGroup);
+        owner2.addGroup(invGroup);
         usrSer.create(owner2);
         
         User admin = new User("Jeremy","jeremy");
@@ -93,9 +95,9 @@ public class StartupDbInitializer {
         
         List<Orders> ordersList = new ArrayList<>();
         List<Customer> customerList = new ArrayList<>();
-        List<Product> productsListForUser = new ArrayList<>();
         List<Product> productsListForUser1 = new ArrayList<>();
         List<Product> productsListForUser2 = new ArrayList<>();
+        List<Product> productsListForUser3 = new ArrayList<>();
         
         Product p1 = new Product("Coke",100);
         Product p2 = new Product("Coca Cola",50);
@@ -103,13 +105,13 @@ public class StartupDbInitializer {
         Product p4 = new Product("Laptop",5);
         Product p5 = new Product("Lays",100);
         
-        productsListForUser.add(p1);
-        productsListForUser.add(p5);
+        productsListForUser1.add(p1);
+        productsListForUser1.add(p5);
         
-        productsListForUser1.add(p2);
-        productsListForUser1.add(p4);
+        productsListForUser2.add(p2);
+        productsListForUser2.add(p4);
         
-        productsListForUser2.add(p3);
+        productsListForUser3.add(p3);
         
         prodSer.create(p1);
         prodSer.create(p2);
@@ -117,33 +119,29 @@ public class StartupDbInitializer {
         prodSer.create(p4);
         prodSer.create(p5);
         
-        Orders o1 = new Orders("Order by Test User");
-        o1.setProducts(productsListForUser);
-        Orders o2 = new Orders("Order by Test User1");
-        o2.setProducts(productsListForUser1);
-        Orders o3 = new Orders("Order by Test User2");
-        o3.setProducts(productsListForUser2);
-        Orders o4 = new Orders("Order by Test User3");
+        Orders o1 = new Orders("Order by User1");
+        o1.setProducts(productsListForUser1);
+        Orders o2 = new Orders("Order by User2");
+        o2.setProducts(productsListForUser2);
+        Orders o3 = new Orders("Order by User3");
+        o3.setProducts(productsListForUser3);
         
         ordersList.add(o1);
         ordersList.add(o2);
         ordersList.add(o3);
-        ordersList.add(o4);
         
         ordSer.create(o1);
         ordSer.create(o2);
         ordSer.create(o3);
-        ordSer.create(o4);
         
-        Customer c1 = new Customer("Test","User","testuser@gmail.com",LocalDate.of(2000, 12, 10));
+        Customer c1 = new Customer("Test","User1","testuser1@gmail.com",LocalDate.of(2000, 12, 10));
         c1.addOrders(o1);
-        c1.addOrders(o2);
         c1.setUser(inv_user1);
-        Customer c2 = new Customer("Test","User1","testuser1@gmail.com",LocalDate.of(1999, 12, 11));
-        c2.addOrders(o3);
+        Customer c2 = new Customer("Test","User2","testuser2@gmail.com",LocalDate.of(1999, 12, 11));
+        c2.addOrders(o2);
         c2.setUser(inv_user2);
-        Customer c3 = new Customer("Test","User2","testuser2@gmail.com",LocalDate.of(1997, 12, 12));
-        c3.addOrders(o4);
+        Customer c3 = new Customer("Test","User3","testuser3@gmail.com",LocalDate.of(1997, 12, 12));
+        c3.addOrders(o3);
         c3.setUser(inv_user3);
         
         customerList.add(c1);

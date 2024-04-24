@@ -68,9 +68,18 @@ public class Inventory {
     @JoinColumn(name = "INV_ID")
     private List<Orders> orders = new ArrayList<>();
 
+    /**
+     *
+     */
     public Inventory() {
     }
     
+    /**
+     *
+     * @param name
+     * @param dateOfPurchase
+     * @param type
+     */
     public Inventory(String name, LocalDate dateOfPurchase, InventoryType type) {
         this.name = name;
         this.dateOfPurchase = dateOfPurchase;
@@ -95,22 +104,42 @@ public class Inventory {
         this.id = id;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     *
+     * @param name
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     *
+     * @return
+     */
     public LocalDate getDateOfPurchase() {
         return dateOfPurchase;
     }
 
+    /**
+     *
+     * @param dateOfPurchase
+     */
     public void setDateOfPurchase(LocalDate dateOfPurchase) {
         this.dateOfPurchase = dateOfPurchase;
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public int hashCode() {
         int hash = 7;
@@ -118,6 +147,11 @@ public class Inventory {
         return hash;
     }
 
+    /**
+     *
+     * @param obj
+     * @return
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -136,39 +170,75 @@ public class Inventory {
         return Objects.equals(this.id, other.id);
     }
 
+    /**
+     *
+     * @return
+     */
     public InventoryType getType() {
         return type;
     }
 
+    /**
+     *
+     * @param type
+     */
     public void setType(InventoryType type) {
         this.type = type;
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public String toString() {
         return "Inventory{" + "id=" + id + ", name=" + name + ", dateOfPurchase=" + dateOfPurchase + ", type=" + type + '}';
     }
 
+    /**
+     *
+     * @return
+     */
     public List<Orders> getOrders() {
         return orders;
     }
 
+    /**
+     *
+     * @param orders
+     */
     public void setOrders(List<Orders> orders) {
         this.orders = orders;
     }
 
+    /**
+     *
+     * @return
+     */
     public Store getStore() {
         return store;
     }
 
+    /**
+     *
+     * @param store
+     */
     public void setStore(Store store) {
         this.store = store;
     }
     
+    /**
+     *
+     * @return
+     */
     public String getInventoryName() {
         return name;
     }
 
+    /**
+     *
+     * @param inventoryName
+     */
     public void setInventoryName(String inventoryName) {
         this.name = name;
     }

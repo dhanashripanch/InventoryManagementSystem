@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:cc="http://xmlns.jcp.org/jsf/composite"
+      xmlns:h="jakarta.faces.html">
+
+    <!-- INTERFACE -->
+    <cc:interface>
+        <cc:attribute name="operation" required="true" type="java.lang.String" />
+        <cc:attribute name="product" type="edu.iit.sat.itmd4515.dpanchputre.domain.Product" required="true" />
+        <cc:attribute name="action" required="false" method-signature="java.lang.String action()" />
+    </cc:interface>
+
+    <!-- IMPLEMENTATION -->
+    <cc:implementation>
+        
+        <h:form>
+
+            <p>
+                <h:panelGroup layout="block" rendered="#{not cc.attrs.operation.equalsIgnoreCase('create')}">
+                    <h:outputLabel value="Product ID #{cc.attrs.product.id}" for="productId"/>
+                    <h:inputHidden id="productId" value="#{cc.attrs.product.id}"/>
+                    <h:message for="productId" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+            
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Product Name" for="productName"/>
+                    <h:inputText 
+                        readonly="#{cc.attrs.operation.equalsIgnoreCase('view') or cc.attrs.operation.equalsIgnoreCase('delete')}"
+                        id="productName" value="#{cc.attrs.product.name}"/>
+                    <h:message for="productName" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+            
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Product Quantity" for="productQuantity"/>
+                    <h:inputText 
+                        readonly="#{cc.attrs.operation.equalsIgnoreCase('view') or cc.attrs.operation.equalsIgnoreCase('delete')}"
+                        id="productQuantity" value="#{cc.attrs.product.quantity}"/>
+                    <h:message for="productQuantity" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+            
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Order ID #{cc.attrs.product.order.id} (#{cc.attrs.product.order.name})" for="orderId"/>
+                    <h:inputHidden id="orderId" value="#{cc.attrs.product.order.id}"/>
+                    <h:message for="orderId" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+            
+            <h:commandButton
+                rendered="#{cc.attrs.operation.equalsIgnoreCase('create')}"
+                value="Add New Product" 
+                action="#{cc.attrs.action}"/>
+            
+            <h:commandButton
+                rendered="#{cc.attrs.operation.equalsIgnoreCase('edit')}"
+                value="Modify Product" 
+                action="#{cc.attrs.action}"/>
+            
+            <h:commandButton
+                rendered="#{cc.attrs.operation.equalsIgnoreCase('delete')}"
+                value="Cancel Product" 
+                action="#{cc.attrs.action}"/>
+
+        </h:form>
+    </cc:implementation>
+</html>

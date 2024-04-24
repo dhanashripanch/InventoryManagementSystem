@@ -17,6 +17,9 @@ import org.junit.jupiter.api.Test;
  */
 public class JPARelationshipTest extends AbstractJPATest {
 
+    /**
+     *
+     */
     @Test
     public void uniDirectionalRelationshipTest() {
 
@@ -47,6 +50,9 @@ public class JPARelationshipTest extends AbstractJPATest {
         tx.commit();
     }
 
+    /**
+     *
+     */
     @Test
     public void biDirectionalRelationshipTest() {
 

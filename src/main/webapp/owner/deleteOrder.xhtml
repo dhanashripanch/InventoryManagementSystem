@@ -2,18 +2,18 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-                template="../WEB-INF/templates/authenticatedTemplate.xhtml">
+                template="../WEB-INF/templates/authenticatedTemplate.xhtml"
+                xmlns:ezcomp="jakarta.faces.composite/ezcomp">
 
     <ui:define name="title">
-        New Order Confirmation Page
+        Delete Order Page
     </ui:define>
 
     <ui:define name="content">
-        <h2>Confirmed!</h2>
-        <ul>
-            <li>#{customerCreateOrderController.order.id}</li>
-            <li>#{customerCreateOrderController.order.name}</li>
-        </ul>
+        <ezcomp:order
+            order="#{ownerOrderController.order}"
+            operation="delete" 
+            action="#{ownerOrderController.deleteOrder()}"/>      
     </ui:define>
 
 </ui:composition>

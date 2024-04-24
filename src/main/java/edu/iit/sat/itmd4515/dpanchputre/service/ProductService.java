@@ -4,45 +4,97 @@
  */
 package edu.iit.sat.itmd4515.dpanchputre.service;
 
+import edu.iit.sat.itmd4515.dpanchputre.domain.Customer;
+import edu.iit.sat.itmd4515.dpanchputre.domain.Orders;
 import edu.iit.sat.itmd4515.dpanchputre.domain.Product;
 import jakarta.ejb.Stateless;
+import jakarta.inject.Named;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  *
  * @author me
  */
+@Named
 @Stateless
-public class ProductService {
-    
+public class ProductService extends AbstractService<Product>{
+
+    private static final Logger LOG = Logger.getLogger(ProductService.class.getName());
+
     @PersistenceContext(name = "itmd4515PU")
     private EntityManager em;
 
+    /**
+     *
+     */
     public ProductService() {
+        super(Product.class);
     }
-    
-    public void create(Product p){
+
+    /**
+     *
+     * @param p
+     */
+    public void create(Product p) {
         em.persist(p);
     }
-    
-    public Product read(Long id){
+
+    /**
+     *
+     * @param id
+     * @return
+     */
+    public Product read(Long id) {
         return em.find(Product.class, id);
     }
-    
-    public void update(Product p){
+
+    /**
+     *
+     * @param p
+     */
+    public void update(Product p) {
         em.merge(p);
     }
-    
-    public void delete(Product p){
+
+    /**
+     *
+     * @param p
+     */
+    public void delete(Product p) {
         em.remove(p);
     }
-    
-    public List<Product> findAll()
-    {
-//        return em.createQuery("select p from Product p", Product.class).getResultList();
-        return em.createNamedQuery("Product.findAll", Product.class).getResultList();
+
+   /**
+     *
+     * @return
+     */
+    public List<Product> findAll(){
+        return super.findAll("Product.findAll");
+    }
+
+    public List<Product> findProductsByCustomerId(Long customerId) {
+        Customer customer = em.find(Customer.class, customerId);
+        List<Product> products = new ArrayList<>();
+        if (customer != null) {
+            for (Orders order : customer.getOrders()) {
+                products.addAll(order.getProducts());
+            }
+        }
+        return products;
     }
     
+    public void createProductforOrder(Product product){
+//        public void createProductforOrder(Product product){
+        Product newPrd = new Product(product.getName(),product.getQuantity());
+        
+        newPrd.addProduct(em.getReference(Orders.class, product.getOrder().getId()));
+     
+        em.persist(newPrd);
+        
+    }
+
 }

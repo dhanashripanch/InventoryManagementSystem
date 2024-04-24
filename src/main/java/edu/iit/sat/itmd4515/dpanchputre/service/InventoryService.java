@@ -15,10 +15,17 @@ import java.util.List;
 @Stateless
 public class InventoryService extends AbstractService<Inventory>{
 
+    /**
+     *
+     */
     public InventoryService() {
         super(Inventory.class);
     }
     
+    /**
+     *
+     * @return
+     */
     public List<Inventory> findAll()
     {
         return super.findAll("Inv.findAll");

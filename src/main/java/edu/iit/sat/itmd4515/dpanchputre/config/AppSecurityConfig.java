@@ -16,7 +16,7 @@ import jakarta.security.enterprise.authentication.mechanism.http.LoginToContinue
  */
 @Named
 @ApplicationScoped
-@DeclareRoles({"ADMIN_ROLE","OWNER_ROLE","CUSTOMER_ROLE"})
+@DeclareRoles({"ADMIN_ROLE","OWNER_ROLE","INV_ROLE"})
 @CustomFormAuthenticationMechanismDefinition(
         loginToContinue = @LoginToContinue(
                 loginPage = "/login.xhtml",

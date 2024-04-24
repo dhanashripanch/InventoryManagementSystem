@@ -68,6 +68,13 @@ public class Customer {
     @JoinColumn(name="USERNAME")
     private User user;
 
+    /**
+     *
+     * @param firstName
+     * @param lastName
+     * @param email
+     * @param birth_date
+     */
     public Customer(String firstName, String lastName, String email, LocalDate birth_date) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -75,6 +82,9 @@ public class Customer {
         this.birth_date = birth_date;
     }
 
+    /**
+     *
+     */
     public Customer() {
     }
 
@@ -96,43 +106,83 @@ public class Customer {
         this.id = id;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getFirstName() {
         return firstName;
     }
 
+    /**
+     *
+     * @param firstName
+     */
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getLastName() {
         return lastName;
     }
 
+    /**
+     *
+     * @param lastName
+     */
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     *
+     * @param email
+     */
     public void setEmail(String email) {
         this.email = email;
     }
 
+    /**
+     *
+     * @return
+     */
     public LocalDate getBirth_date() {
         return birth_date;
     }
 
+    /**
+     *
+     * @param birth_date
+     */
     public void setBirth_date(LocalDate birth_date) {
         this.birth_date = birth_date;
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public String toString() {
         return "Customer{" + "id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", email=" + email + ", birth_date=" + birth_date + '}';
     }
 
+    /**
+     *
+     * @return
+     */
     @Override
     public int hashCode() {
         int hash = 3;
@@ -140,6 +190,11 @@ public class Customer {
         return hash;
     }
 
+    /**
+     *
+     * @param obj
+     * @return
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -158,14 +213,26 @@ public class Customer {
         return Objects.equals(this.id, other.id);
     }
 
+    /**
+     *
+     * @return
+     */
     public List<Orders> getOrders() {
         return orders;
     }
 
+    /**
+     *
+     * @param orders
+     */
     public void setOrders(List<Orders> orders) {
         this.orders = orders;
     }
 
+    /**
+     *
+     * @param o
+     */
     public void addOrders(Orders o) {
 
         if (!this.orders.contains(o)) {
@@ -176,6 +243,10 @@ public class Customer {
         }
     }
 
+    /**
+     *
+     * @param o
+     */
     public void removeOrder(Orders o) {
 
         if (this.orders.contains(o)) {
@@ -186,10 +257,18 @@ public class Customer {
         }
     }
 
+    /**
+     *
+     * @return
+     */
     public User getUser() {
         return user;
     }
 
+    /**
+     *
+     * @param user
+     */
     public void setUser(User user) {
         this.user = user;
     }
