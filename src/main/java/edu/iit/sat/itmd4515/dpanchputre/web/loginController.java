@@ -60,6 +60,30 @@ public class loginController {
         return securityContext.getCallerPrincipal().getName();
     }
 
+         /**
+     *
+     * @return
+     */
+    public boolean isOwner(){
+        return securityContext.isCallerInRole("OWNER_ROLE");
+    }
+
+    /**
+     *
+     * @return
+     */
+    public boolean isInv(){
+        return securityContext.isCallerInRole("INV_ROLE");
+    }
+
+    /**
+     *
+     * @return
+     */
+    public boolean isAdmin(){
+        return securityContext.isCallerInRole("ADMIN_ROLE");
+    }
+
     //Action method
     public String doLogin() {
 
