@@ -29,4 +29,22 @@ public class UserService extends AbstractService<User> {
     public List<User> findAll(){
         return super.findAll("User.findAll");
     }
+    
+    public User findByUsername(String username){
+        return em.createNamedQuery("User.findByUserName", User.class).setParameter("uname", username).getSingleResult();
+    }
+    
+     public void editUser(User u){
+        User managedRef = em.getReference(User.class, u.getUserName());
+        
+        managedRef.setPassword(u.getPassword());
+        
+        em.merge(managedRef);
+    }
+     
+     public void deleteUser(User u) {
+        // Implement deletion logic here, e.g., delete the user from the database
+        em.remove(em.contains(u) ? u : em.merge(u));
+    }
+    
 }

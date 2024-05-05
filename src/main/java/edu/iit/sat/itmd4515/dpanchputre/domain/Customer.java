@@ -51,7 +51,7 @@ public class Customer {
 
     @PastOrPresent
     @Column(name = "CUSTOMER_BIRTH_DATE")
-    private LocalDate birth_date;
+    private LocalDate birthDate;
 
     /*
     m:m bidirectional relationship between Customers and Orders
@@ -73,13 +73,13 @@ public class Customer {
      * @param firstName
      * @param lastName
      * @param email
-     * @param birth_date
+     * @param birthDate
      */
-    public Customer(String firstName, String lastName, String email, LocalDate birth_date) {
+    public Customer(String firstName, String lastName, String email, LocalDate birthDate) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.birth_date = birth_date;
+        this.birthDate = birthDate;
     }
 
     /**
@@ -158,16 +158,16 @@ public class Customer {
      *
      * @return
      */
-    public LocalDate getBirth_date() {
-        return birth_date;
+    public LocalDate getBirthDate() {
+        return birthDate;
     }
 
     /**
      *
-     * @param birth_date
+     * @param birthDate
      */
-    public void setBirth_date(LocalDate birth_date) {
-        this.birth_date = birth_date;
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
     }
 
     /**
@@ -176,7 +176,7 @@ public class Customer {
      */
     @Override
     public String toString() {
-        return "Customer{" + "id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", email=" + email + ", birth_date=" + birth_date + '}';
+        return "Customer{" + "id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", email=" + email + ", birthDate=" + birthDate + '}';
     }
 
     /**

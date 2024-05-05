@@ -4,8 +4,11 @@
  */
 package edu.iit.sat.itmd4515.dpanchputre.security;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -24,6 +27,7 @@ import java.util.List;
 @Table(name = "SEC_USER")
 @EntityListeners(UserPasswordHash.class)
 @NamedQuery(name="User.findAll", query="select u from User u")
+@NamedQuery(name = "User.findByUserName", query="select c from User c where c.userName = :uname")
 public class User {
 
     @Id
@@ -31,7 +35,7 @@ public class User {
     private String userName;
     @NotBlank(message = "Please enter a password")
     private String password;
-
+    
     @ManyToMany
     @JoinTable(name="SEC_USER_GROUPS", 
             joinColumns=@JoinColumn(name="USERNAME"),

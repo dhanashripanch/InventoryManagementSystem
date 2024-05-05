@@ -11,6 +11,7 @@ import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -18,7 +19,8 @@ import java.util.List;
  */
 @Entity
 @Table(name = "SEC_GROUP")
-@NamedQuery(name="Group.findAll", query="select g from Group g")
+@NamedQuery(name = "Group.findAll", query = "select g from Group g")
+@NamedQuery(name = "Group.findByGroupName", query = "select g from Group g where g.groupName = :gName")
 public class Group {
 
     @Id
@@ -27,7 +29,7 @@ public class Group {
     private String groupDescription;
 
     //Inverse side of m:m relationship
-    @ManyToMany(mappedBy="groups")
+    @ManyToMany(mappedBy = "groups")
     private List<User> users = new ArrayList<>();
 
     /**
@@ -46,8 +48,6 @@ public class Group {
         this.groupDescription = groupDescription;
     }
 
-    
-    
     /**
      * Get the value of groupName
      *
@@ -96,6 +96,23 @@ public class Group {
      */
     public void setUsers(List<User> users) {
         this.users = users;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Group other = (Group) obj;
+        return Objects.equals(groupName, other.groupName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(groupName);
     }
 
 }

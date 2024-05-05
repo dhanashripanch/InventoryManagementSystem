@@ -142,6 +142,8 @@ public class OwnerOrderController {
      */
     public String deleteOrder() {
         LOG.info("deleteOrder has been invoked with model - " + this.order.toString());
+        ordSer.deleteOrder(order);
+        owc.refreshCustomerModel();
         return "/owner/welcome.xhtml";
     }
 

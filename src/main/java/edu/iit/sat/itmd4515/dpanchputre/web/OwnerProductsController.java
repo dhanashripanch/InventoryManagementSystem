@@ -47,19 +47,19 @@ public class OwnerProductsController {
     public String displayViewProductPage(Product product) {
         this.product = product;
         LOG.info("Inside CustomerOrderedProductsController displayViewProductPage: " + product.toString());
-        return "/owner/welcome.xhtml";
+        return "/owner/viewProduct.xhtml";
     }
 
     public String displayEditProductPage(Product product) {
         this.product = product;
         LOG.info("Inside CustomerOrderedProductsController displayEditProductPage: " + product.toString());
-        return "/owner/welcome.xhtml";
+        return "/owner/editProduct.xhtml";
     }
 
     public String displayDeleteProductPage(Product product) {
         this.product = product;
         LOG.info("Inside CustomerOrderedProductsController displayDeleteProductPage: " + product.toString());
-        return "/owner/welcome.xhtml";
+        return "/owner/deleteProduct.xhtml";
     }
 
     public String displayCreateProductPage(Orders o) {
@@ -76,6 +76,24 @@ public class OwnerProductsController {
         owc.refreshCustomerModel();
         return "/owner/welcome.xhtml";
     }
+    
+     public String editProduct() {
+        LOG.info("editProduct has been invoked with model - " + this.product.toString());
+
+        prodSer.editProduct(product);
+
+        owc.refreshCustomerModel();
+
+        return "/owner/welcome.xhtml";
+    }
+
+    public String deleteProduct() {
+        LOG.info("deleteProduct has been invoked with model - " + this.product.toString());
+        prodSer.deleteProduct(product);
+        owc.refreshCustomerModel();
+        return "/owner/welcome.xhtml";
+    }
+
 
     public Product getProduct() {
         return product;

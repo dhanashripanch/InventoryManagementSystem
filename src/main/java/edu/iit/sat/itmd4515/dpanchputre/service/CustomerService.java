@@ -6,7 +6,6 @@ package edu.iit.sat.itmd4515.dpanchputre.service;
 
 import edu.iit.sat.itmd4515.dpanchputre.domain.Customer;
 import edu.iit.sat.itmd4515.dpanchputre.domain.Orders;
-import edu.iit.sat.itmd4515.dpanchputre.domain.Product;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Named;
 import java.util.List;
@@ -56,6 +55,4 @@ public class CustomerService extends AbstractService<Customer>{
         em.merge(customerRef);
     }
 
-
-    
 }

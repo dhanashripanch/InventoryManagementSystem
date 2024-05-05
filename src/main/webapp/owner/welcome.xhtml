@@ -35,6 +35,7 @@
                 <f:facet name="header">Ordered Products</f:facet>
                 <ui:repeat value="#{order.products}" var="product">
                     <h:outputText value="#{product.name}"/>
+                    <h:outputText value=" " />
                 </ui:repeat>
             </h:column>
             

@@ -12,43 +12,25 @@
 
     <ui:define name="content">
         Welcome #{loginController.authenticatedUser} to the admin section of the Inventory Application 
-        <h:dataTable styleClass="table table-striped table-hover" value="#{customerService.findAll()}" var="customer">
+        
+        <h:link outcome="/admin/createUser" value="Create a new User"/>
+        
+        <h:dataTable styleClass="table table-striped table-hover" value="#{adminWelcomeController.user}" var="user">
             <h:column>
-                <f:facet name="header">Customer Id</f:facet>
-                <h:outputText value="#{customer.id}"/>
+                <f:facet name="header">Username</f:facet>
+                <h:outputText value="#{user.userName}"/>
             </h:column>
             
             <h:column>
-                <f:facet name="header">First Name</f:facet>
-                <h:outputText value="#{customer.firstName}"/>
+                <f:facet name="header"># Groups</f:facet>
+                <h:outputText value="#{user.groups.size()}"/>
             </h:column>
-            
+
             <h:column>
-                <f:facet name="header">Last Name</f:facet>
-                <h:outputText value="#{customer.lastName}"/>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header">Email Address</f:facet>
-                <h:outputText value="#{customer.email}"/>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header">Customer Birth Date</f:facet>
-                <h:outputText value="#{customer.birth_date}">
-                <f:convertDateTime type="localDate" dateStyle="medium"/>
-                </h:outputText>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header"># Orders</f:facet>
-                <h:outputText value="#{customer.orders.size()}"/>
-            </h:column>
-            
-            <h:column>
-                <f:facet name="header">Customer Orders</f:facet>
-                <ui:repeat value="#{customer.orders}" var="order">
-                    <h:outputText value="#{order.name}"/>
+                <f:facet name="header">Group Names</f:facet>
+                <ui:repeat value="#{user.groups}" var="group">
+                    <h:outputText value="#{group.groupName}"/>
+                    <h:outputText value=" " />
                 </ui:repeat>
             </h:column>
             

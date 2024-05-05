@@ -119,11 +119,11 @@ public class StartupDbInitializer {
         prodSer.create(p4);
         prodSer.create(p5);
         
-        Orders o1 = new Orders("Order by User1");
+        Orders o1 = new Orders("Order by Dhanashri");
         o1.setProducts(productsListForUser1);
-        Orders o2 = new Orders("Order by User2");
+        Orders o2 = new Orders("Order by Abhishek");
         o2.setProducts(productsListForUser2);
-        Orders o3 = new Orders("Order by User3");
+        Orders o3 = new Orders("Order by Antho");
         o3.setProducts(productsListForUser3);
         
         ordersList.add(o1);
@@ -134,13 +134,13 @@ public class StartupDbInitializer {
         ordSer.create(o2);
         ordSer.create(o3);
         
-        Customer c1 = new Customer("Test","User1","testuser1@gmail.com",LocalDate.of(2000, 12, 10));
+        Customer c1 = new Customer("Dhanashri","dhanashri","dhanashri@gmail.com",LocalDate.of(2000, 12, 10));
         c1.addOrders(o1);
         c1.setUser(inv_user1);
-        Customer c2 = new Customer("Test","User2","testuser2@gmail.com",LocalDate.of(1999, 12, 11));
+        Customer c2 = new Customer("Abhishek","abhishek","testuser2@gmail.com",LocalDate.of(1999, 12, 11));
         c2.addOrders(o2);
         c2.setUser(inv_user2);
-        Customer c3 = new Customer("Test","User3","testuser3@gmail.com",LocalDate.of(1997, 12, 12));
+        Customer c3 = new Customer("Antho","antho","testuser3@gmail.com",LocalDate.of(1997, 12, 12));
         c3.addOrders(o3);
         c3.setUser(inv_user3);
         

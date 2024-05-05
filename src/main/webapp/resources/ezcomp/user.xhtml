@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:cc="http://xmlns.jcp.org/jsf/composite"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="jakarta.faces.passthrough"
+      xmlns:f="jakarta.faces.core">
+
+    <!-- INTERFACE -->
+    <cc:interface>
+        <cc:attribute name="operation" required="true" type="java.lang.String" />
+        <cc:attribute name="user" type="edu.iit.sat.itmd4515.dpanchputre.security.User" required="true" />
+        <cc:attribute name="action" required="false" method-signature="java.lang.String action()" />
+    </cc:interface>
+
+    <!-- IMPLEMENTATION -->
+    <cc:implementation>
+
+        <h:form>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="User Name" for="userName"/>
+                    <h:inputText 
+                        readonly="#{cc.attrs.operation.equalsIgnoreCase('view') or cc.attrs.operation.equalsIgnoreCase('delete')}"
+                        id="userName" value="#{cc.attrs.user.userName}"/>
+                    <h:message for="userName" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Password" for="password"/>
+                    <h:inputSecret
+                        readonly="#{cc.attrs.operation.equalsIgnoreCase('view') or cc.attrs.operation.equalsIgnoreCase('delete')}"
+                        id="password" value="#{cc.attrs.user.password}"/>
+                    <h:message for="password" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+
+            <p>
+                <h:panelGroup layout="block">
+                    <h:outputLabel value="Groups" for="userGroups"/>
+                    <h:selectManyMenu 
+                        id="userGroups"
+                        converter="groupConverter"                                                                                                                                
+                        readonly="#{cc.attrs.operation.equalsIgnoreCase('view') or cc.attrs.operation.equalsIgnoreCase('delete')}"
+                        disabled="#{cc.attrs.operation.equalsIgnoreCase('view') or cc.attrs.operation.equalsIgnoreCase('delete')}"
+                        value="#{cc.attrs.user.groups}">
+
+                        <f:selectItems 
+                            value="#{groupService.findAll()}"
+                            var="group" 
+                            itemLabel="#{group.groupName}"
+                            itemValue="#{group}" />
+
+                    </h:selectManyMenu>
+                    <h:message for="userGroups" errorStyle="color: red" infoStyle="color: green"/>
+                </h:panelGroup>
+            </p>
+
+            <h:commandButton
+                rendered="#{cc.attrs.operation.equalsIgnoreCase('create')}"
+                value="Add New User" 
+                action="#{cc.attrs.action}"/>
+
+            <h:commandButton
+                rendered="#{cc.attrs.operation.equalsIgnoreCase('edit')}"
+                value="Modify User" 
+                action="#{cc.attrs.action}"/>
+
+            <h:commandButton
+                rendered="#{cc.attrs.operation.equalsIgnoreCase('delete')}"
+                value="Delete User" 
+                action="#{cc.attrs.action}"/>
+
+        </h:form>
+    </cc:implementation>
+</html>

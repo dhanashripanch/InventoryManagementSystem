@@ -87,6 +87,21 @@ public class ProductService extends AbstractService<Product>{
         return products;
     }
     
+    public void editProduct(Product p){
+        Product managedRef = em.getReference(Product.class, p.getId());
+        
+        managedRef.setName(p.getName());
+        managedRef.setQuantity(p.getQuantity());
+        
+        em.merge(managedRef);
+    }
+    
+    public void deleteProduct(Product p) {
+        // Implement deletion logic here, e.g., delete the product from the database
+        em.remove(em.contains(p) ? p : em.merge(p));
+//        em.remove(p);
+    }
+    
     public void createProductforOrder(Product product){
 //        public void createProductforOrder(Product product){
         Product newPrd = new Product(product.getName(),product.getQuantity());
