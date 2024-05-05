@@ -60,6 +60,85 @@ Once the application is deployed and running, you can access it through the web 
 
 
 Screen Captures 
+1. Logged in as Dhanashri with password dhanashri. She has Admin and Owner role.
+   
+![LoginByDhanashri](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/7b29386c-ddd6-45b2-92ca-5d06edf80c7a)
+
+Dhanashri's Welcome Home Page
+
+![WelcomeHomeDhanashri](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/65ecb1cb-b5ff-4062-bdda-eddf791db398)
+
+Dhanashri's Welcome Admin Page
+
+![WelcomeAdminDhanashri](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/a4781d75-c5b1-40b7-aa3e-44999b3a5d1d)
+
+Creating a new user Demo as she has Admin role and admin can create users by adding the user in group INV_GROUP to give the Inventory user role to the Demo user.
+
+![CreateUserByDhanashri](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/e792ec14-a059-43f2-8a65-80c6eb2098f1)
+
+Demo user has been created as shown in Database below
+
+![CreatedDemoUserDb](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/0de33aaa-2df6-45f1-8037-70858436f39c)
+
+Dhanashri's Welcome Owner Page
+
+![WelcomeOwnerDhanashri](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/200c2359-4551-4ab5-b241-eab88f4c8d77)
+
+Creating a new order by clicking Create a new order for Demo User as she has Owner role and owner can create orders and add products to the orders
+
+![CreatedOrderForDemoUser](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/48ca13c0-5681-4945-b1b5-5b4bc8f0bab5)
+
+Created order is shown in below screenshot as Order by Demo User which does not have any products added to the order. Next, we will add product.
+
+![OrderCreatedWithNoProducts](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/5b16e9e7-632d-4d3a-8b00-0a947fcb0096)
+
+Adding product to the newly created Order with id 4 by clicking on Add Product button. We can add multiple products for a single order.
+
+![AddProductToNewlyCreatedOrder](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/5fe32890-e26e-4901-9122-a294ae1a0256)
+
+Added product Mango with id as 6 having quantity=10 is shown in below screenshot. Also, order id 4 showing that the product Mango is added to the order.
+
+![ProductAddedToNewlyCreatedOrder](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/c7ddbf45-4fa9-4d05-8a77-566d51a75e1e)
+
+We can view the order by clicking the View button on the order
+
+![ViewOrder](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/86764eaf-5c2b-4fae-8c3f-c6c189f3e1e8)
+
+We can modify our order by clicking on Edit button on the order. We are editing our order name as 'Order by Demo User Modified'
+
+![EditOrderNameModified](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/9b2a9ff7-5219-4c36-a9d3-071f0e36e268)
+
+Below you can see the order name has been changed
+
+![ShowModifiedOrderName](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/be14d6c1-a7df-4230-83e6-753013d7382a)
+
+We can view the product by clicking the view button on the product. We will view for product ID=6
+
+![ViewProduct](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/e7c43ae5-abab-48df-97ca-e30d3287ae15)
+
+We can modify our product by clicking on Edit button for thr product ID=6. We are changing our product quantity for product Mango as 20
+
+![EditProductModifiedQuantity](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/2addf253-43d9-4b36-8a25-60ca0b9736a9)
+
+Below Screenshots shows that the quantity for the product Mango has been changed to 20
+
+![ShowProductQuantityUpdated](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/b603a855-5c96-4307-ac4b-54e6d7155265)
+
+We can delete the order which does not have any products added to it. We will delete order with ID=5
+
+![DeleteOrderId5](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/e0b7137e-c4c9-432b-a745-fb2417373b47)
+
+Order ID=5 has been deleted from database
+
+![OrderDeletedFromDb](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/8b20b208-5af9-4ed8-9564-1d76f2dbdf3c)
+
+We are trying to delete the product Mango with ID=6
+
+![DeleteProduct](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/e4aaefc0-a098-43b1-b900-67965e438cfc)
+
+Getting error while deleting the product because it has foreign key with the order table and it can't be deleted
+
+![DeleteProductError](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/ebea5951-ed47-4536-ba47-cfceb05a64e9)
 
 
 
