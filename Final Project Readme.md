@@ -136,12 +136,6 @@ We are trying to delete the product Mango with ID=6
 
 ![DeleteProduct](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/e4aaefc0-a098-43b1-b900-67965e438cfc)
 
-Getting error while deleting the product because it has foreign key with the order table and it can't be deleted
-
-![DeleteProductError](https://github.com/itmd4515/itmd4515-s24-fp-dhanashripanch/assets/142954209/ebea5951-ed47-4536-ba47-cfceb05a64e9)
-
-
-
 Expected Results/Known Issues
 
 I have implemented the Create New User functionality for the Users with Admin role. This is creating the user as expected in the database. It is just showing the recently created user and not showing the other users. 
